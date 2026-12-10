@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The omitted zeroth term in the source EGF accounts for a zero constant coefficient.",
+      "clause": "formal-domain-zero",
+      "conclusion": "The conjunction restricts the target to the same zero-constant rational series used by the EGF.",
+      "definitions": "PowerSeries ℚ denotes rational formal series, and constantCoeff f extracts degree zero.",
+      "dependencies": "This clause uses the definitions of formal series and constant coefficient from Mathlib.",
+      "hypotheses": "The manuscript explicitly requires zero constant term, which Lean tests before using the equation.",
+      "nonvacuity": "The definition is paired with an explicit existence claim, so the solution class must be inhabited.",
+      "quantifiers": "The predicate can be applied to an arbitrary rational formal power series f.",
+      "scope_and_credit": "OEIS FORMULA introduction specifies a positive-degree EGF, and the manuscript makes its formal coefficient ring explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zeroth iterate is X. Four successive substitutions from that base give precisely the fourth iterate.",
+      "clause": "compositional-fixed-point",
+      "conclusion": "The resulting exponential is multiplied by X, with the product equal to f exactly as in formula (1.b).",
+      "definitions": "Starting at X, each inner substitution composes another copy of f on the outside. The formal exponential is then composed with that iterate.",
+      "dependencies": "Lean uses PowerSeries.subst as formal composition, exp ℚ as the rational formal exponential, and X as the series variable.",
+      "hypotheses": "The zero constant term of f gives zero constant term at each iterate used inside the formal exponential.",
+      "nonvacuity": "The equation specifies the same EGF whose initial linear coefficient is one in the OEIS example.",
+      "quantifiers": "The fixed-point equation is a predicate of f, and the target fixes the iteration count at four.",
+      "scope_and_credit": "OEIS FORMULA introduction and (1.b) supply the equation. The iterate notation spells out the meaning of the source superscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero constant term belongs to the qualifying series condition. It is independent of the starting index for the congruence.",
+      "clause": "unique-existence",
+      "conclusion": "The first conjunct requires a solution and rules out any distinct qualifying solution.",
+      "definitions": "IsSeries combines the constant-term condition and the defining compositional equation.",
+      "dependencies": "The claim uses the stated fixed-point equation rather than a particular construction or a prescribed finite coefficient list.",
+      "hypotheses": "Uniqueness compares arbitrary solutions subject to exactly the same two IsSeries conditions.",
+      "nonvacuity": "The existential conjunct requires an actual solution and makes the later universal implication meaningful.",
+      "quantifiers": "The existential uniqueness binder ranges over all rational formal series satisfying the predicate.",
+      "scope_and_credit": "The frozen manuscript demands unique existence to identify the OEIS EGF. The original COMMENTS line states the residue conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree one is included and degree zero is excluded from this arithmetic obligation.",
+      "clause": "positive-index",
+      "conclusion": "The coefficient witness and its residue statement are required at every index within that domain.",
+      "definitions": "Each integer n at least one has the same index as its corresponding natural number in Lean.",
+      "dependencies": "The bound matches OEIS OFFSET and the explicit n >= 1 in the third COMMENTS line.",
+      "hypotheses": "The hypotheses are the defining series predicate and the explicit lower bound one on n.",
+      "nonvacuity": "One is a permitted index and the first conjunct supplies a qualifying series.",
+      "quantifiers": "Every qualifying series and every positive natural index are quantified, with no finite cutoff.",
+      "scope_and_credit": "The positive-index quantifier belongs to the original modulo-four conjecture recorded in the OEIS entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The coefficient in degree one uses factorial one and is in scope. The constant coefficient is outside this witness obligation.",
+      "clause": "natural-egf-coefficient",
+      "conclusion": "Equality of the rational cast of m with the normalized rational coefficient asserts nonnegative integrality.",
+      "definitions": "Lean extracts the ordinary rational coefficient at degree n and multiplies it by the rational image of n factorial.",
+      "dependencies": "The source EGF divides a(n) by n factorial. Rational coefficient extraction and multiplication recover a(n).",
+      "hypotheses": "The same fixed-point equation and positive-index bound apply to the natural-number witness.",
+      "nonvacuity": "The natural witness is tied by an equality to a prescribed coefficient, so it cannot be chosen freely.",
+      "quantifiers": "For each admissible f and positive n, the target requires a natural witness m at that index.",
+      "scope_and_credit": "The manuscript makes the natural-valued sequence interpretation explicit before taking the residue of the source coefficient.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Indices one through four give the stated initial block, with residue zero at the positive multiples of four.",
+      "clause": "mod-four",
+      "conclusion": "The positive target asserts the residue cycle 1,2,3,0, equivalently equality of the two remainders modulo four.",
+      "definitions": "Nat.ModEq 4 identifies the remainders of the normalized natural coefficient and the index after division by four.",
+      "dependencies": "The congruence is stated on the natural witness for the rational EGF coefficient rather than on a rational remainder.",
+      "hypotheses": "The witness equality identifies m with a(n), and the explicit index hypothesis starts the residue pattern at one.",
+      "nonvacuity": "Witness equality fixes the coefficient, and the infinitely many positive indices are all within scope.",
+      "quantifiers": "For all admitted indices the natural coefficient witness must satisfy the congruence with that same index.",
+      "scope_and_credit": "This is the unsigned third COMMENTS conjecture. Sequence credit belongs to Paul D. Hanna and the cited proof belongs to TrureTuring.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f45c0327e1cade645e859e0e52a7e9f15f417baf9978b2bda9003eea3b95a0d4",
+  "repository": "lean4human/L4H-20261210-121604-E1D5-OEISA396804QuarticEGFModFour",
+  "reviewer_operation": "site-review-rJlz_Jrz7oL1lwXhqclIjDOkny02kcC5iVGb0kAKoU8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The positive target accounts for both the defining EGF and the full third COMMENTS conjecture. The anchors cover the rational formal-series domain and its zero constant term, the fourfold compositional equation, unique existence, positive indices, natural factorial-normalized coefficients, and the complete modulo-four residue assertion. The surrounding conjectures apply to distinct conclusions and the archive companion concerns a different coefficient sequence.",
+  "source_digest": "02785605010967fe300a579d88117b94be6418b1118b50d2dbc76776c22eb399",
+  "target_id": "proposition"
+}

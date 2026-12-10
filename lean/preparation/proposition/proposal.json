@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Work in the ring $\\mathbb{Q}[[x]]$ of formal power series.",
+      "id": "formal-domain-zero",
+      "lean_fragment": "def A396804.IsSeries (f : PowerSeries ℚ) : Prop :=\n  constantCoeff f = 0 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $A^{\\circ 0}(x)=x$ and $A^{\\circ(k+1)}(x)=A(A^{\\circ k}(x))$. The sequence in OEIS A396804 has exponential generating function $A(x)=\\sum_{n\\ge 1}a(n)x^n/n!$, specified by $A(0)=0$ and $A(x)=x\\exp(A^{\\circ 4}(x))$.",
+      "id": "compositional-fixed-point",
+      "lean_fragment": "f = X * (exp ℚ).subst (f.subst (f.subst (f.subst (f.subst X))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the defining equation has a unique zero-constant solution $A(x)\\in\\mathbb{Q}[[x]]$",
+      "id": "unique-existence",
+      "lean_fragment": "(∃! f : PowerSeries ℚ, A396804.IsSeries f)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every integer $n\\ge 1$ the factorial-normalized coefficient",
+      "id": "positive-index",
+      "lean_fragment": "∀ f : PowerSeries ℚ, A396804.IsSeries f →\n      ∀ n : ℕ, 1 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the factorial-normalized coefficient $a(n)=n![x^n]A(x)$ is a nonnegative integer",
+      "id": "natural-egf-coefficient",
+      "lean_fragment": "∃ m : ℕ, (m : ℚ) = (n.factorial : ℚ) * coeff n f",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$a(n)\\equiv n\\pmod 4$. Equivalently, the residues of $a(1),a(2),\\ldots$ modulo $4$ repeat the block $1,2,3,0$.",
+      "id": "mod-four",
+      "lean_fragment": "(m : ℚ) = (n.factorial : ℚ) * coeff n f ∧ Nat.ModEq 4 m n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a6b7fc9975083e97211a339e32ce734d2238e887",
+  "reading": {
+    "en": {
+      "contribution": "The target characterizes the unique zero-constant rational formal series, its natural EGF coefficients, and the asserted modulo-four pattern at every positive index.",
+      "credit": "Paul D. Hanna contributed the OEIS entry dated 9 June 2026. The individual proposer and date of the third COMMENTS line are unrecorded there. The cited proof is due to TrureTuring.",
+      "motivation": "The self-referential exponential generating function from OEIS A396804 raises an all-index congruence question for its factorial-normalized coefficients.",
+      "statement": "Prove that the defining equation has a unique zero-constant solution $A(x)\\in\\mathbb{Q}[[x]]$ and that for every integer $n\\ge 1$ the factorial-normalized coefficient $a(n)=n![x^n]A(x)$ is a nonnegative integer satisfying $a(n)\\equiv n\\pmod 4$. Equivalently, the residues of $a(1),a(2),\\ldots$ modulo $4$ repeat the block $1,2,3,0$.",
+      "title": "OEIS A396804 conjecture on exponential generating coefficients modulo four"
+    },
+    "zh": {
+      "contribution": "本目标明确给出零常数项有理形式级数解的唯一存在性，并要求所有正指标的阶乘归一化系数为自然数且与指标模四同余。",
+      "credit": "Paul D. Hanna 于 2026 年 6 月 9 日贡献 OEIS 数列条目。第三条 COMMENTS 猜想未单独署名或标注日期，已有形式化证明归于 TrureTuring。",
+      "motivation": "OEIS A396804 的自指指数生成函数包含四次复合迭代，原题问其阶乘归一化系数在所有正指标上的模四规律。",
+      "statement": "证明定义方程在 $\\mathbb{Q}[[x]]$ 中存在唯一的零常数项解 $A(x)$，并且对每个整数 $n\\ge 1$，阶乘归一化系数 $a(n)=n![x^n]A(x)$ 为非负整数且满足 $a(n)\\equiv n\\pmod 4$。等价地，$a(1),a(2),\\ldots$ 模 $4$ 的余数按 $1,2,3,0$ 的周期循环。",
+      "title": "OEIS A396804 指数生成函数系数模四猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-121604-E1D5-OEISA396804QuarticEGFModFour",
+  "review_scope": {
+    "boundary_cases": "The zeroth iterate is the identity, the constant term is zero, and degree one is the first index of the congruence.",
+    "correspondence": {
+      "conclusion": "There is a unique qualifying series. At every positive index its normalized coefficient has a natural witness congruent to the index modulo four.",
+      "correspondence": "The nested substitutions begin with X, and the coefficient witness and Nat.ModEq exactly implement the definition and the residue pattern.",
+      "definitions": "Use rational formal power series, the identity at iterate zero, four substitutions of the same series, formal exponential, and factorial normalization.",
+      "hypotheses": "A qualifying series has zero constant coefficient and satisfies the displayed equation. The arithmetic conclusion ranges over positive indices.",
+      "reviewer": "site-review-rJlz_Jrz7oL1lwXhqclIjDOkny02kcC5iVGb0kAKoU8",
+      "scope": "The four other OEIS conjectures and the archive-proposed fourth-iterate divisibility result have separate coordinates and separate targets.",
+      "source_statement": "OEIS A396804 COMMENTS conjecture 3 specifies the repeating residues 1,2,3,0 from index one. OFFSET and FORMULA (1.b) fix the sequence and its EGF."
+    },
+    "dependencies": "The target uses Mathlib formal power series, substitution, formal exponential, factorial, coefficient extraction and Nat.ModEq.",
+    "domains": "The equation is in PowerSeries ℚ. Each integer n at least one corresponds to a natural index, and the congruence uses a natural coefficient witness.",
+    "nonvacuity": "Unique existence supplies a fixed point for the coefficient obligation. The index one satisfies its arithmetic hypothesis.",
+    "preparer": "site-publication-a6b7fc9975083e97211a339e32ce734d2238e887",
+    "reviewer": "site-review-rJlz_Jrz7oL1lwXhqclIjDOkny02kcC5iVGb0kAKoU8",
+    "source_sha256": "02785605010967fe300a579d88117b94be6418b1118b50d2dbc76776c22eb399",
+    "target_digest": "f5cc3c688bd548aa9381b92a561fb9314112143c21dfb60c9cc22fb6d6982ce6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A396804, COMMENTS, third conjecture: “Conjecture: a(n) == [1,2,3,0] repeating (mod 4) for n >= 1.” OFFSET gives the starting index 1, and FORMULA (1.b) and its introductory sentence specify the exponential generating function and compositional iteration.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna contributed the sequence entry on 9 June 2026. The retrieved COMMENTS line for this conjecture has no individual signature or posting date. The TrureTuring formalization at the fixed revision 1161e97e2525bf5f234321685d4420c8c52f30a4 proves existence, uniqueness and natural integrality for the source equation and the asserted congruence for every positive index.",
+    "revision": "a6b7fc9975083e97211a339e32ce734d2238e887",
+    "sha256": "02785605010967fe300a579d88117b94be6418b1118b50d2dbc76776c22eb399"
+  },
+  "source_digest": "02785605010967fe300a579d88117b94be6418b1118b50d2dbc76776c22eb399",
+  "sources": {
+    "README.md": {
+      "sha256": "02785605010967fe300a579d88117b94be6418b1118b50d2dbc76776c22eb399"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\n\n/-- The defining equation uses composition, with the zeroth iterate given by X. -/\ndef A396804.IsSeries (f : PowerSeries ℚ) : Prop :=\n  constantCoeff f = 0 ∧\n    f = X * (exp ℚ).subst (f.subst (f.subst (f.subst (f.subst X))))\n\n/-- Existence and uniqueness of the series and the EGF congruence in every positive degree. -/\ndef wishpool_target_prop : Prop :=\n  (∃! f : PowerSeries ℚ, A396804.IsSeries f) ∧\n    ∀ f : PowerSeries ℚ, A396804.IsSeries f →\n      ∀ n : ℕ, 1 ≤ n →\n        ∃ m : ℕ, (m : ℚ) = (n.factorial : ℚ) * coeff n f ∧ Nat.ModEq 4 m n\n",
+    "state": "preparing",
+    "target_digest": "f5cc3c688bd548aa9381b92a561fb9314112143c21dfb60c9cc22fb6d6982ce6"
+  },
+  "target_id": "proposition"
+}
