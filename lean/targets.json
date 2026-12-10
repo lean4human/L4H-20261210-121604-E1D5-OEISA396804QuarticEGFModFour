@@ -24,6 +24,30 @@
           "value": "该猜想确定了一个含四重复合迭代的自指指数生成函数的全体阶乘归一化系数模 $4$ 的余数。"
         }
       },
+      "review": {
+        "boundary_cases": "The zeroth iterate is the identity, the constant term is zero, and degree one is the first index of the congruence.",
+        "correspondence": {
+          "conclusion": "There is a unique qualifying series. At every positive index its normalized coefficient has a natural witness congruent to the index modulo four.",
+          "correspondence": "The nested substitutions begin with X, and the coefficient witness and Nat.ModEq exactly implement the definition and the residue pattern.",
+          "definitions": "Use rational formal power series, the identity at iterate zero, four substitutions of the same series, formal exponential, and factorial normalization.",
+          "hypotheses": "A qualifying series has zero constant coefficient and satisfies the displayed equation. The arithmetic conclusion ranges over positive indices.",
+          "reviewer": "site-review-rJlz_Jrz7oL1lwXhqclIjDOkny02kcC5iVGb0kAKoU8",
+          "scope": "The four other OEIS conjectures and the archive-proposed fourth-iterate divisibility result have separate coordinates and separate targets.",
+          "source_statement": "OEIS A396804 COMMENTS conjecture 3 specifies the repeating residues 1,2,3,0 from index one. OFFSET and FORMULA (1.b) fix the sequence and its EGF."
+        },
+        "dependencies": "The target uses Mathlib formal power series, substitution, formal exponential, factorial, coefficient extraction and Nat.ModEq.",
+        "domains": "The equation is in PowerSeries ℚ. Each integer n at least one corresponds to a natural index, and the congruence uses a natural coefficient witness.",
+        "evidence": {
+          "audit_sha256": "976f1b5e598386e9c3368ba042f33ee5c9e6ce663eaba8791624215467a761e5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f45c0327e1cade645e859e0e52a7e9f15f417baf9978b2bda9003eea3b95a0d4"
+        },
+        "nonvacuity": "Unique existence supplies a fixed point for the coefficient obligation. The index one satisfies its arithmetic hypothesis.",
+        "preparer": "site-publication-a6b7fc9975083e97211a339e32ce734d2238e887",
+        "reviewer": "site-review-rJlz_Jrz7oL1lwXhqclIjDOkny02kcC5iVGb0kAKoU8",
+        "source_sha256": "02785605010967fe300a579d88117b94be6418b1118b50d2dbc76776c22eb399",
+        "target_digest": "f5cc3c688bd548aa9381b92a561fb9314112143c21dfb60c9cc22fb6d6982ce6"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "a6b7fc9975083e97211a339e32ce734d2238e887",
         "sha256": "02785605010967fe300a579d88117b94be6418b1118b50d2dbc76776c22eb399"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f5cc3c688bd548aa9381b92a561fb9314112143c21dfb60c9cc22fb6d6982ce6"
     }
   }
