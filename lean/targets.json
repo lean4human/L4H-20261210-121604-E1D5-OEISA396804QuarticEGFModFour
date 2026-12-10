@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-121604-E1D5-OEISA396804QuarticEGFModFour",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that the defining equation has a unique zero-constant solution $A(x)\\in\\mathbb{Q}[[x]]$ and that for every integer $n\\ge 1$ the factorial-normalized coefficient $a(n)=n![x^n]A(x)$ is a nonnegative integer satisfying $a(n)\\equiv n\\pmod 4$. Equivalently, the residues of $a(1),a(2),\\ldots$ modulo $4$ repeat the block $1,2,3,0$.",
+          "title": "OEIS A396804 conjecture on exponential generating coefficients modulo four",
+          "value": "The conjecture determines the entire residue sequence modulo $4$ for a self-referential exponential generating function involving four compositional iterates."
+        },
+        "zh": {
+          "statement": "证明定义方程在 $\\mathbb{Q}[[x]]$ 中存在唯一的零常数项解 $A(x)$，并且对每个整数 $n\\ge 1$，阶乘归一化系数 $a(n)=n![x^n]A(x)$ 为非负整数且满足 $a(n)\\equiv n\\pmod 4$。等价地，$a(1),a(2),\\ldots$ 模 $4$ 的余数按 $1,2,3,0$ 的周期循环。",
+          "title": "OEIS A396804 指数生成函数系数模四猜想",
+          "value": "该猜想确定了一个含四重复合迭代的自指指数生成函数的全体阶乘归一化系数模 $4$ 的余数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A396804, COMMENTS, third conjecture: “Conjecture: a(n) == [1,2,3,0] repeating (mod 4) for n >= 1.” OFFSET gives the starting index 1, and FORMULA (1.b) and its introductory sentence specify the exponential generating function and compositional iteration.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna contributed the sequence entry on 9 June 2026. The retrieved COMMENTS line for this conjecture has no individual signature or posting date. The TrureTuring formalization at the fixed revision 1161e97e2525bf5f234321685d4420c8c52f30a4 proves existence, uniqueness and natural integrality for the source equation and the asserted congruence for every positive index.",
+        "revision": "a6b7fc9975083e97211a339e32ce734d2238e887",
+        "sha256": "02785605010967fe300a579d88117b94be6418b1118b50d2dbc76776c22eb399"
+      },
+      "state": "preparing",
+      "target_digest": "f5cc3c688bd548aa9381b92a561fb9314112143c21dfb60c9cc22fb6d6982ce6"
+    }
+  }
 }
